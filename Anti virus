@@ -1,0 +1,50 @@
+index.html<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>GOD IS COMING</title>
+    <style>
+        body { background-color: black; margin: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; font-family: serif; }
+        
+        .scary-img {
+            width: 90%; max-width: 600px;
+            filter: grayscale(0.5) contrast(2) brightness(0.8);
+            animation: glitch 0.2s infinite;
+        }
+
+        .arabic-text {
+            color: red; font-size: 2rem; text-align: center; margin-top: 20px;
+            text-shadow: 0 0 10px red; animation: blink 0.1s infinite;
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(2px, -2px); filter: hue-rotate(90deg); }
+            50% { transform: translate(-2px, 2px); filter: invert(1); }
+            100% { transform: translate(0); }
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body onclick="startHorror()">
+
+    <img src="https://i.ibb.co/L5p8n0L/1000062116.png" class="scary-img">
+    <div class="arabic-text">أنتظرك الليلة في الظلام</div>
+
+    <audio id="godSound">
+        <source src="https://www.myinstants.com/media/sounds/scary-spooky-sound.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function startHorror() {
+            var audio = document.getElementById("godSound");
+            audio.play();
+            // Hacer que el celular vibre (si el navegador lo permite)
+            if (navigator.vibrate) { navigator.vibrate([500, 200, 500, 200, 1000]); }
+        }
+    </script>
+</body>
+</html>
